@@ -2,7 +2,7 @@
 
 Ask a question about the GGSIPU B.Tech AI & Data Science syllabus on your laptop. AskIPU prints the answer alongside the source passage and PDF viewer page. The [syllabus](data/syllabus.pdf) is included.
 
-[Watch the demo and pitch (2:26)](https://raw.githubusercontent.com/SuvirSarabhai/AskIPU/main/submission/demo-pitch.mp4) · [Scored answers](evaluation/qwen2.5-1.5b-v2/answers.csv) · [University scores](submission/universities.xlsx) · [One-page build note](submission/build-note.pdf)
+[Watch the demo and pitch (2:26)](https://raw.githubusercontent.com/SuvirSarabhai/AskIPU/main/submission/demo-pitch.mp4) · [Evaluation report (PDF)](evaluation/qwen2.5-1.5b-v3/AskIPU-Evaluation-Report.pdf) · [Scored answers](evaluation/qwen2.5-1.5b-v3/answers.csv) · [University scores](submission/universities.xlsx) · [One-page build note](submission/build-note.pdf)
 
 ## Run your first question
 
@@ -34,31 +34,32 @@ The first query should decline to predict the paper. If the local server is unre
 
 ## What the comparison showed
 
-Both methods used Qwen2.5 1.5B with the same prompt, five passages at most and the same [25 questions and answer key](mait_evaluation_questions.txt). Only the retrieval mode changed.
+Both modes retrieved up to five passages for each of the [25 questions](mait_evaluation_questions.txt). Only the retrieval mode changed between the two runs. In each mode, direct extraction handled 13 questions correctly and Qwen2.5 1.5B handled 8 of the remaining 12 correctly.
 
-| Revised run | Hybrid | Graph |
+| Metric | Hybrid | Graph |
 |---|---:|---:|
-| Correct answers | 14/25 (56%) | 13/25 (52%) |
-| Answers with unsupported claims | 7/25 | 8/25 |
-| Correct refusals | 4/5 | 4/5 |
-| Mean response time | 26.19 s | 16.52 s |
-| Peak sampled working set | 1,599.8 MiB | 1,617.8 MiB |
+| [Previous accuracy](evaluation/qwen2.5-1.5b-v2/report.md) | 14/25 (56%) | 13/25 (52%) |
+| Current accuracy | 21/25 (84%) | 21/25 (84%) |
+| Answers with unsupported claims | 2/25 (8%) | 2/25 (8%) |
+| Correct refusals | 5/5 | 5/5 |
+| Mean response time | 20.51 s | 4.86 s |
+| Peak sampled working set | 1,618.3 MiB | 1,641.0 MiB |
 
-Hybrid got the Digital Logic Design Lab code right. Graph returned the theory code. Both methods scored 2/10 on hard questions. A source can mention the wrong course, so check the evidence before using an answer for academic decisions.
+Both modes scored 10/10 on easy questions and 6/10 on hard questions. They missed parts of the Honours requirements, misapplied the degree exception and failed to compare project and internship routes. The practicum answer lost credit because the cited passages did not show its credit value.
 
-The questions informed tuning. These scores measure regression performance on that set. Hybrid ran first, so cache state may affect timing. Memory samples include Python, Ollama and its child processes and can double-count shared pages. See the [three failures and proposed fixes](evaluation/qwen2.5-1.5b-v2/report.md) and [original baseline](evaluation/qwen2.5-1.5b/report.md).
+The questions informed tuning. These scores measure regression performance on that set. Hybrid ran first, so cache state may affect timing. Memory samples include Python, Ollama and its child processes and can double-count shared pages. See the [three failures and proposed fixes](evaluation/qwen2.5-1.5b-v3/report.md) and [original baseline](evaluation/qwen2.5-1.5b/report.md).
 
 ## How retrieval works
 
 - **Keyword** uses SQLite FTS5 and BM25 over page-bounded passages and semester rows.
 - **Hybrid** combines keyword and MiniLM vector results from Chroma using reciprocal rank fusion. It boosts matching course codes, scheme rows and clauses.
-- **Graph** (CLI default) follows NetworkX links between passages sharing a course code. The quick start selects hybrid explicitly because it scored highest.
+- **Graph** (CLI default) follows NetworkX links between passages sharing a course code. The quick start selects hybrid explicitly.
 
-The parser targets this syllabus edition. Continuation pages inherit a course header. For some credit questions the app adds semester totals before generation. Qwen returns numbered references that the app maps to passages.
+The parser targets this syllabus edition. Continuation pages inherit a course header. For structured questions, AskIPU reads matching course rows, units and lab exercises directly, checks requested units and sums complete semester ranges. For other questions, Qwen returns numbered references that the app maps to passages.
 
 ## Reproduce the evaluation
 
-Download the scored CSV and enable text wrapping. Filter by mode to see 10 easy, 10 hard and 5 unanswerable questions. Each row includes the key, model response, retrieved evidence, timing and two binary scores.
+Download the scored CSV and enable text wrapping. Filter by mode to see 10 easy, 10 hard and 5 unanswerable questions. Each row includes the key, answering method, response, retrieved evidence, timing and two binary scores.
 
 ```powershell
 .\.venv\Scripts\python.exe evaluate.py run

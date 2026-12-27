@@ -23,6 +23,7 @@ import networkx as nx
 import psutil
 from chromadb.config import Settings
 
+from facts import boost, extract_answer
 from syllabus import WORDS, Passage, extract
 
 ROOT = Path(__file__).resolve().parent
@@ -61,8 +62,8 @@ STOP = {
 }
 
 QUERY_ALIASES = {
-    r"without labels|unlabelled|unlabeled": "unsupervised learning clustering k-means",
-    r"knowledge of (?:the )?code|internal (?:logic|structure)": "white box black box testing",
+    r"without labels|unlabelled|unlabeled": "unsupervised learning k-means clustering",
+    r"knowledge of (?:the )?code|internal (?:logic|structure)": "white box testing black box testing",
     r"attendance percentage": "attendance criteria ordinance",
     r"pass mark": "pass marks in every paper",
     r"mandatory (?:papers|credits)": "degree award mandatory credits clause",
@@ -74,6 +75,14 @@ REGULATION_TERMS = {
     r"\battendance\b": r"attendance criteria",
     r"\bcgpa\b.*\bhonou?rs\b": r"honours degree shall only be awarded",
 }
+
+
+def expand(question):
+    query = question.casefold()
+    for pattern, aliases in QUERY_ALIASES.items():
+        if re.search(pattern, query):
+            query += " " + aliases
+    return query
 
 
 def ollama(endpoint, payload):
@@ -162,10 +171,7 @@ class Index:
                 self.graph.add_edge(p.code, p.id)
 
     def retrieve(self, question, mode, k=5):
-        expanded_query = question.casefold()
-        for pattern, aliases in QUERY_ALIASES.items():
-            if re.search(pattern, expanded_query):
-                expanded_query += " " + aliases
+        expanded_query = expand(question)
         terms = [t for t in re.findall(r"\w+", expanded_query) if t not in STOP]
         if not terms:
             return []
@@ -246,6 +252,21 @@ class Index:
                 for title in titles:
                     if len(title.split()) >= 2 and title.strip() in original:
                         scores[pid] += 0.05
+        boost(self.passages, scores, question.casefold(), expanded_query, course_codes)
+        # Keep the continuation of a rule when an exception crosses a chunk boundary.
+        for pid, _ in scores.most_common(3):
+            item = self.passages[pid]
+            if (
+                re.search(r"\b(?:an|a|the|of|for)$", item.text)
+                and "mandatory credits" in item.text.lower()
+            ):
+                base, sep, num = pid.rpartition("-s")
+                if (
+                    sep
+                    and num.isdigit()
+                    and (following := base + sep + str(int(num) + 1)) in self.passages
+                ):
+                    scores[following] += 0.025
         ranked = sorted(scores, key=scores.get, reverse=True)
         selected = ranked[:k]
         if mode == "graph" and selected:
@@ -281,46 +302,13 @@ class Index:
 def answer(question, evidence):
     if not evidence:
         return f"Answer:\n\n{REFUSAL}"
-    # A single named course credit lookup needs only its verified table row.
-    if re.fullmatch(
-        r"how many credits (?:does|is) [\w -]+\??", question.strip(), re.IGNORECASE
-    ):
-        query_words = " " + " ".join(re.findall(r"\w+", question.casefold())) + " "
-        matches = []
-        for passage in evidence:
-            if passage.kind != "scheme":
-                continue
-            row = re.search(r"semester\. (\w+): (.+?)\. Lecture hours:", passage.text)
-            if row:
-                title = " ".join(re.findall(r"\w+", row[2].casefold()))
-                if (
-                    f" {row[1].casefold()} " in query_words
-                    or f" {title} " in query_words
-                ):
-                    matches.append(passage)
-        if len(matches) == 1:
-            evidence = matches
-    if re.search(r"\b(?:credits?|hours?)\b", question, re.IGNORECASE):
-        evidence = sorted(evidence, key=lambda passage: passage.kind != "scheme")
-    # Keep the matching unit when the query names a specific concept.
-    if re.search(
-        r"\bwhich (?:\w+ ){0,3}unit\b", question, re.IGNORECASE
-    ) and not re.search(
-        r"\b(?:lab|experiment|credits?|hours?)\b", question, re.IGNORECASE
-    ):
-        query_terms = set(re.findall(r"\w+", question.casefold())) - STOP
-        units = [
-            p
-            for p in evidence
-            if re.search(r"\bUNIT [IV]+:", p.text)
-            and len(query_terms.intersection(re.findall(r"\w+", p.text.lower()))) >= 3
-        ]
-        if units:
-            evidence = units
-    if evidence and all(p.kind == "total" for p in evidence[:4]):
-        evidence = [p for p in evidence if p.kind == "total"]
-        total = sum(int(re.search(r"total: (\d+)", p.text)[1]) for p in evidence)
-        question += f" The sum of the retrieved semester totals is {total}. Verify that every requested semester is present."
+    direct = extract_answer(question, evidence, expand(question))
+    if direct is not None:
+        message, used = direct
+        if not message:
+            return f"Answer:\n\n{REFUSAL}"
+        sources = "\n\n".join(format_passage(p) for p in used)
+        return f"Answer:\n\n{wrap_for_terminal(message)}\n\nSources:\n\n{sources}"
     by_id = {str(i): p for i, p in enumerate(evidence, 1)}
     context = "\n\n".join(f"[{label}] {p.text}" for label, p in by_id.items())
     prompt = (
@@ -347,7 +335,7 @@ def answer(question, evidence):
                 },
                 "required": ["answer", "sources"],
             },
-            "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 180},
+            "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 320},
             "messages": [
                 {"role": "system", "content": prompt},
                 {
