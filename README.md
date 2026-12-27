@@ -2,9 +2,7 @@
 
 Ask a question about the GGSIPU B.Tech AI & Data Science syllabus on your laptop. AskIPU prints the answer alongside the source passage and PDF viewer page. The [syllabus](data/syllabus.pdf) is included.
 
-[Watch the three-minute demo and pitch](https://raw.githubusercontent.com/SuvirSarabhai/AskIPU/main/submission/demo-pitch.mp4) · [Scored answers](evaluation/qwen2.5-1.5b-v2/answers.csv) · [University scores](submission/universities.xlsx) · [One-page build note](submission/build-note.pdf)
-
-The video uses synthetic narration over a walkthrough of local query results and the original syllabus table.
+[Watch the demo and pitch (2:26)](https://raw.githubusercontent.com/SuvirSarabhai/AskIPU/main/submission/demo-pitch.mp4) · [Scored answers](evaluation/qwen2.5-1.5b-v2/answers.csv) · [University scores](submission/universities.xlsx) · [One-page build note](submission/build-note.pdf)
 
 ## Run your first question
 
