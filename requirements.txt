@@ -1,0 +1,4 @@
+chromadb==1.5.9
+networkx>=3.4,<4
+pypdf==7.4.2
+psutil>=6,<8

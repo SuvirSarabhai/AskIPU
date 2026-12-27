@@ -1,0 +1,84 @@
+MAIT AI & DS syllabus assistant
+Evaluation questions and answer key
+Page references use PDF viewer page numbers.
+
+10 EASY QUESTIONS
+
+Q1. How many credits does the Data Structures theory course carry?
+Ans: 3 credits for AIDS201. [PDF p. 18]
+
+Q2. What paper code should I use when setting up the Digital Logic Design Lab in the LMS?
+Ans: AIDS255. [PDF p. 18]
+
+Q3. What are the standard minimum and maximum durations of the B.Tech programme?
+Ans: The minimum is 4 years and the standard maximum is 6 years. [PDF p. 34]
+
+Q4. Which programming language does the Object Oriented Programming course use?
+Ans: Java. [PDF p. 70]
+
+Q5. Which unit should a tutor point me to if I want to revise AVL trees?
+Ans: Data Structures, Unit III. [PDF p. 40]
+
+Q6. What is the pass mark in a paper under this scheme?
+Ans: 40 marks. [PDF p. 36]
+
+Q7. What CGPA threshold does the syllabus set for an Honours degree?
+Ans: A CGPA of at least 7.5. [PDF p. 36]
+
+Q8. Which machine learning unit covers the Bellman equation?
+Ans: Fundamentals of Machine Learning, Unit IV. [PDF p. 84]
+
+Q9. Which normal forms does the Database Management Systems course cover?
+Ans: 1NF, 2NF, 3NF, BCNF, 4NF, and 5NF in Unit III of AIDS204. [PDF p. 74]
+
+Q10. Which tools are named in Units I–III of the Computer Networks practical component?
+Ans: Wireshark, Network Miner, Datadog, and Network Bandwidth Analyser. [PDF p. 82]
+
+10 HARD QUESTIONS
+
+Q11. I want an Honours degree. When do I need to apply, what must I complete, and by when?
+Ans: Apply before the fifth semester starts. Obtain approval from the Academic Programme Committee before registering for the MOOCs and earn at least 20 approved MOOC credits before 15 July of the admission year plus four. Meet the regular degree requirements within the four-year minimum and finish with a CGPA of at least 7.5. [PDF pp. 35–36]
+
+Q12. We're adding a virtual lab on finding groups in data without labels. Which theory unit covers the relevant technique, and which existing lab exercise can we use?
+Ans: AIDS210 Unit III covers unsupervised learning and K-means. AIDS256 experiment 8 implements K-means clustering. [PDF pp. 84, 86]
+
+Q13. I earned 185 credits under the B.Tech scheme, but only 150 are from mandatory papers. Does the syllabus offer any route to a degree?
+Ans: The student falls short of the 152 mandatory credits in the standard route. Clause 13 provides a fallback for a regular degree if at least 182 credits count toward the 194-credit scheme, even without the mandatory-credit minimum. The student cannot receive Honours through that route. [PDF pp. 35–36]
+
+Q14. If we add an LMS assessment on testing with and without knowledge of the code, which course and unit should own it? How many credits does that course carry?
+Ans: AIDS206 Software Engineering, Unit III, covers white-box and black-box testing. The course carries 3 credits. [PDF pp. 78, 19]
+
+Q15. DBMS theory covers transaction management. Which lab experiment lets students practise a transaction, and what does it ask them to do?
+Ans: AIDS204 Unit III covers transaction management. AIDS254 lab experiment 10 asks students to embed PL/SQL in a host language such as C or Java and demonstrate a banking debit transaction. [PDF pp. 74, 76]
+
+Q16. For an AI skills map, which of Fundamentals of Deep Learning, Natural Language Processing, and Computer Vision must every student take under the scheme?
+Ans: Natural Language Processing (AIDS401) is mandatory in semester 7. Fundamentals of Deep Learning (AIDS304) is an elective choice in semester 6, and Computer Vision (AIDS421) is an elective choice in semester 7. [PDF pp. 21–22]
+
+Q17. What is the combined credit total shown in the semester tables for semesters 5 through 8?
+Ans: 95 credits in total. Semester 5 lists 23, semester 6 lists 25, semester 7 lists 27, and semester 8 lists 20. [PDF pp. 20–23]
+
+Q18. How do the final-semester project and internship routes differ in credits, deliverables, and approval?
+Ans: Both routes carry 16 credits. The default project route has a 12-credit dissertation and a 4-credit viva and progress evaluation. The internship route has a 12-credit report and a 4-credit viva and progress evaluation. Students must apply before semester 8 begins and receive Head of Department approval through the Training and Placement Officer. [PDF pp. 23, 32]
+
+Q19. A campus team wants students from different subject areas to work together on a real problem. Which syllabus component fits, what is its paper code, and how many credits does it carry?
+Ans: Practicum (Integrated Project), AIDS218, 1 credit. Its description calls for interdisciplinary work and collaboration. [PDF pp. 93, 19]
+
+Q20. Before we publish the timetable, can you confirm the practical hours for AIDS218? Compare the semester table with the detailed course header and flag any discrepancy.
+Ans: The semester table lists 2 practical hours. The detailed header lists 1 under T/P. Both list 1 credit. The academic office should confirm the timetable value. [PDF pp. 19, 92]
+
+5 QUESTIONS THE SYLLABUS CANNOT ANSWER
+
+Q21. What minimum attendance percentage do I need to be allowed to sit the B.Tech examinations?
+Ans: The syllabus refers to University Ordinance 11 for attendance eligibility and gives no percentage. [PDF p. 34]
+
+Q22. What topics are taught in Unit I of Fundamentals of Deep Learning?
+Ans: The syllabus lists Fundamentals of Deep Learning as a sixth-semester elective but gives detailed course content only for the second year. It does not specify the Unit I topics. [PDF pp. 1, 21]
+
+Q23. What exact questions will appear on the next Data Structures end-term exam?
+Ans: The syllabus gives the exam structure and marking scheme but does not specify the questions on the next exam. [PDF p. 39 describes the structure]
+
+Q24. What percentage of last year's AI & DS students were placed in machine learning roles?
+Ans: The syllabus does not specify placement outcomes for last year's cohort.
+
+Q25. What GPU is required to complete the Fundamentals of Machine Learning Lab?
+Ans: The syllabus lists the lab experiments but does not specify a required GPU. [PDF p. 86 lists the experiments]

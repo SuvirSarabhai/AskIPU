@@ -1,0 +1,7 @@
+.venv/
+.rag/
+__pycache__/
+.ruff_cache/
+evaluation/runs/
+evaluation/answers.csv
+evaluation/qwen2.5-1.5b-revised/

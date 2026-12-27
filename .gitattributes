@@ -1,0 +1,4 @@
+*.pdf binary
+*.csv -text
+*.xlsx binary
+*.mp4 binary
